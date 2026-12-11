@@ -14,49 +14,45 @@
 <nav id="menu"></nav>
 
 <main>
-  <h1>Leçon 1 : <span class="a-remplir">titre exact de la leçon</span></h1>
-  <p class="meta">Semaine du … au … · Dernière mise à jour : …</p>
+  <h1>Leçon 1 : Preuve et complexité algorithmique</h1>
+  <p class="meta">ALC2101 · Dr ATTA Amanvon Ferdinand · Dernière mise à jour : 11 décembre 2026</p>
 
   <!-- ===================== 1 ===================== -->
   <h2>1. Journal d'apprentissage réflexif</h2>
-  <p class="a-remplir">5 à 10 lignes, à la première personne. Pistes : Qu'ai-je découvert cette semaine ?
-  Qu'est-ce qui a été facile ? Quelle notion m'a résisté, et à quel moment précis ?
-  Qu'est-ce qui m'a débloqué (exercice, relecture, vidéo) ? Comment je me sens face à la suite ?</p>
+  <p>Cette semaine, j'ai étudié la leçon 1 sur la preuve et la complexité algorithmique. Les boucles, les itérations et les bases mathématiques me rappelaient ma licence, mais la notation grand O était entièrement nouvelle pour moi. Ma principale difficulté a été le théorème maître : j'ai dû m'y reprendre à plusieurs fois avant de comprendre comment l'appliquer. Pour avancer, j'ai relu le cours deux à trois fois, refait les exemples et les exercices à la main, et complété avec d'autres documents et des vidéos. J'ai ensuite traité les exercices d'application et le TD 1. Aujourd'hui, j'estime avoir compris la leçon à 60-70 %. Il me reste des doutes, surtout pour bien distinguer les classes de complexité comme O(n²) et O(n log n).</p>
 
   <!-- ===================== 2 ===================== -->
   <h2>2. Synthèse personnelle des concepts clés</h2>
-  <p class="a-remplir">Pour chaque notion principale de la leçon : une définition avec vos mots,
-  puis un petit exemple. Évitez de recopier le support de cours.</p>
 
-  <h3>Notion 1 : …</h3>
-  <p class="a-remplir">Définition avec mes mots + exemple.</p>
+  <h3>La preuve d'algorithme</h3>
+  <p>Prouver un algorithme, c'est démontrer qu'il donne toujours le bon résultat, quelles que soient les données, ce que de simples tests ne garantissent pas. La preuve a deux parties. La <strong>terminaison</strong> montre que l'algorithme s'arrête ; on la démontre avec un <strong>variant</strong>, un nombre entier positif qui diminue à chaque tour de boucle. La <strong>correction partielle</strong> montre que, s'il s'arrête, le résultat est le bon ; on la démontre avec un <strong>invariant</strong>, une propriété vraie avant la boucle et qui reste vraie à chaque tour. Terminaison + correction partielle = correction totale.</p>
 
-  <h3>Notion 2 : …</h3>
-  <p class="a-remplir">Définition avec mes mots + exemple.</p>
+  <h3>La complexité et la notation grand O</h3>
+  <p>Le grand O décrit comment le nombre d'opérations d'un algorithme grandit quand la quantité de données à traiter grandit. Plus on a de données, plus il y a d'opérations, mais pas au même rythme selon l'algorithme. Un algorithme en <strong>O(n)</strong> fait deux fois plus d'opérations quand les données doublent. Un algorithme en <strong>O(n²)</strong>, par exemple quand on compare chaque client à tous les autres pour trouver les doublons, en fait quatre fois plus : il devient vite trop lent sur de gros volumes. Le grand O donne une limite maximale : l'algorithme ne grandira pas plus vite que cette fonction.</p>
 
-  <h3>Notion 3 : …</h3>
-  <p class="a-remplir">Définition avec mes mots + exemple.</p>
+  <h3>Les classes de problèmes P et NP</h3>
+  <p>La classe <strong>P</strong> regroupe les problèmes qu'un ordinateur peut <strong>résoudre</strong> efficacement, c'est-à-dire en temps polynomial (par exemple trier une liste ou chercher un client). La classe <strong>NP</strong> regroupe les problèmes dont on peut <strong>vérifier</strong> efficacement une solution proposée, même si la trouver peut être très long : vérifier une grille de Sudoku remplie est rapide, mais la remplir peut prendre beaucoup de temps. Tout problème qu'on sait résoudre rapidement, on sait aussi le vérifier rapidement : <strong>P est inclus dans NP</strong>. Savoir si P = NP reste une question ouverte.</p>
 
   <!-- ===================== 3 ===================== -->
   <h2>3. Application pratique dans mon contexte</h2>
-  <p class="a-remplir">Un cas réel, décrit en 3 temps : (a) le problème concret (dans mon entreprise,
-  mon ERP, mes études…) ; (b) comment la notion de la leçon s'y applique ; (c) ce que cela change
-  (gain de temps, nombre d'opérations, fiabilité). Un petit pseudo-code ou un calcul est un plus.</p>
-  <!-- Exemple de bloc de code, à garder ou supprimer :
-  <pre><code>
-  pour chaque vente dans ventes :
-      ...
-  </code></pre>
-  -->
+  <p>Je développe DGPerformance, l'ERP de mon entreprise de transformation du cacao (Laravel et MySQL). Quand une commerciale prend une commande au téléphone, elle doit d'abord retrouver le client, puis les produits commandés. Aujourd'hui, la base contient environ 180 produits et quelques clients, mais nous allons importer les clients de notre ancienne application de caisse et prévoyons plusieurs milliers de clients d'ici 2 à 3 ans (boutiques, export, boutique en ligne).</p>
+  <p><strong>Ce que j'ai constaté dans mon code.</strong> En analysant DGPerformance, j'ai découvert que la recherche de clients utilise <code>LIKE '%texte%'</code> sur cinq colonnes (code, nom, raison sociale, téléphone, ville) :</p>
+<pre><code>->where('code', 'like', "%{$search}%")
+->orWhere('nom', 'like', "%{$search}%")
+->orWhere('raison_sociale', 'like', "%{$search}%")
+->orWhere('telephone', 'like', "%{$search}%")
+->orWhere('ville', 'like', "%{$search}%")</code></pre>
+  <p>Le symbole % placé au début empêche MySQL d'utiliser un index : chaque recherche parcourt toute la table, en <strong>O(n)</strong>. Avec un index (arbre B), une recherche par le début du texte serait en <strong>O(log n)</strong> : environ 13 comparaisons pour 5 000 clients, et environ 20 pour un million. J'ai aussi trouvé que la création d'un nouveau code client charge tous les codes existants pour trouver le plus grand, ce qui est encore un O(n) caché. Aujourd'hui, avec peu de clients, c'est instantané. Mais avec des centaines de milliers de lignes, ces opérations ralentiraient.</p>
+  <p><strong>Ce que je vais améliorer.</strong> Quand la commerciale tape un numéro de téléphone ou un code client, la recherche se fera par le début du texte, sur une colonne indexée, en O(log n). La recherche « contient » sera gardée seulement pour les noms, là où elle est utile. Pour le code client, je demanderai directement le plus grand code à MySQL grâce à l'index, au lieu de tout charger. Cette leçon m'a appris à penser l'ERP pour l'entreprise de demain, pas seulement pour celle d'aujourd'hui.</p>
 
   <!-- ===================== 4 ===================== -->
   <h2>4. Auto-évaluation et méta-cognition</h2>
-  <p><strong>Ce que je maîtrise bien :</strong></p>
-  <p class="a-remplir">…</p>
-  <p><strong>Ce que je dois améliorer :</strong></p>
-  <p class="a-remplir">…</p>
-  <p><strong>Stratégie pour progresser :</strong></p>
-  <p class="a-remplir">Actions concrètes et datées (ex. : refaire tel exercice, lire tel chapitre, coder tel algorithme en Python).</p>
+  <p><strong>Ce que je maîtrise bien :</strong> la preuve d'un algorithme (terminaison par un variant, correction partielle par un invariant en trois étapes) ; le calcul de la complexité d'algorithmes itératifs, y compris les boucles imbriquées comme 1 + 2 + … + n = n(n+1)/2, donc O(n²) ; la différence entre les classes P et NP. J'ai trouvé les bonnes réponses aux exercices d'application et au TD 1.</p>
+  <p><strong>Ce que je dois améliorer :</strong> la notation grand O et la distinction entre les classes de complexité (O(log n), O(n log n), O(n²)) ; l'application du théorème maître ; la rigueur de rédaction : écrire mes justifications avec des formules plutôt qu'en phrases, bien séparer la condition de la boucle, l'invariant et le variant, et vérifier les cas limites (n = 0, n = 1).</p>
+  <p><strong>Stratégie pour progresser :</strong> refaire seul, sans le cours, les exercices du TD 1 en rédigeant chaque étape avec des formules ; appliquer le théorème maître à de nouvelles équations de récurrence ; reconnaître la complexité des traitements de DGPerformance que j'écris, en me demandant à chaque fois comment le nombre d'opérations grandit avec les données ; poser mes questions sur le forum et en visioconférence.</p>
+
+  <h2>Déclaration d'usage de l'IA</h2>
+  <p>Outil d'IA utilisé : Claude (Anthropic), pour l'explication du cours, la correction de mes exercices et la mise en forme de mes réponses. Le contenu de cette page reprend mes propres réponses et mon propre code.</p>
 </main>
 
 <footer>Portfolio auto-hébergé · mis à jour chaque semaine</footer>
