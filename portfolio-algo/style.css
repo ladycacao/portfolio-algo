@@ -1,0 +1,26 @@
+/* Style volontairement sobre : l'attention va au contenu */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1.2rem 3rem;
+  line-height: 1.65;
+  color: #222;
+  background: #fff;
+}
+header { border-bottom: 2px solid #222; padding: 1.5rem 0 0.8rem; }
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: 0.2rem 0 0; color: #555; font-size: 0.95rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 2rem; font-family: Arial, sans-serif; }
+nav a {
+  padding: 0.4rem 0.9rem; border: 1px solid #999; border-radius: 4px;
+  text-decoration: none; color: #222; font-size: 0.92rem;
+}
+nav a.actif { background: #222; color: #fff; border-color: #222; }
+h2 { font-size: 1.35rem; margin-top: 2.2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.2rem; }
+h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.a-remplir { background: #fff8e1; border-left: 4px solid #e0a800; padding: 0.6rem 0.9rem; font-style: italic; color: #6b5300; }
+.meta { color: #666; font-size: 0.9rem; }
+footer { margin-top: 3rem; border-top: 1px solid #ddd; padding-top: 0.8rem; color: #777; font-size: 0.85rem; }
+pre, code { font-family: Consolas, monospace; background: #f4f4f4; }
+pre { padding: 0.8rem; overflow-x: auto; }

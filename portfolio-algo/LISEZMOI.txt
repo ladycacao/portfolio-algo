@@ -1,0 +1,29 @@
+PORTFOLIO ÉVOLUTIF – ALGORITHMIQUE ET COMPLEXITÉ
+================================================
+
+Contenu du dossier
+- index.html   : page d'accueil
+- lecon-1.html : page de la leçon 1 (les 4 rubriques du canevas)
+- bilan.html   : bilan final (fin de semestre)
+- style.css    : mise en forme sobre, commune à toutes les pages
+- nav.js       : liste des onglets (un seul endroit à modifier)
+
+Remplir une page
+1. Ouvrir le fichier .html avec un éditeur de texte (Bloc-notes, Notepad++, VS Code).
+2. Remplacer chaque bloc <p class="a-remplir">...</p> par <p>votre texte</p>.
+   (Retirer class="a-remplir" fait disparaître le fond jaune.)
+3. Enregistrer, puis double-cliquer sur le fichier pour le voir dans le navigateur.
+
+Ajouter une leçon (chaque semaine)
+1. Copier lecon-1.html et renommer la copie lecon-2.html.
+2. Dans nav.js, enlever les // devant la ligne « Leçon 2 ».
+3. Remplir la nouvelle page.
+
+Mettre le site en ligne gratuitement (auto-hébergement)
+Option A – GitHub Pages (recommandé, l'historique des versions montre l'évolution) :
+  1. Créer un compte sur github.com, puis un dépôt public « portfolio-algo ».
+  2. « Add file » > « Upload files » : glisser tous les fichiers du dossier.
+  3. Settings > Pages > Source : branche « main », dossier « / (root) » > Save.
+  4. Le site est en ligne à : https://VOTRE-PSEUDO.github.io/portfolio-algo/
+Option B – Netlify Drop : aller sur app.netlify.com/drop et glisser le dossier.
+Option C – Votre propre serveur : copier le dossier tel quel, aucune base de données requise.
